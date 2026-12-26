@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zahwe One Mobile</title>
-<meta name="claude:search" content="Phone shop register for Zahwe One Mobile: buy and sell devices by IMEI, search device history, track debts and profit. Arabic right-to-left app with glass panels over the neon shop logo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Montserrat:wght@600;800&family=Reem+Kufi:wght@600;700&display=swap">
 <style>
 :root{
@@ -31,7 +30,7 @@ img{max-width:100%}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,select{font-family:inherit}
 
-/* ---------- Background logo ---------- */
+/* ---------- Background ---------- */
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#131733 0%,#07070c 60%)}
 .bg::before{
   content:"";position:absolute;inset:0;
@@ -43,40 +42,51 @@ input,select{font-family:inherit}
   animation:drift 18s ease-in-out infinite alternate;
 }
 @keyframes drift{to{transform:translate3d(0,-14px,0) scale(1.06)}}
-.logo{
-  position:absolute;inset:0;margin:auto;width:min(96vw,96vh);height:min(96vw,96vh);
-  display:grid;place-content:center;text-align:center;
-  opacity:.42;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent);
-  mask-composite:intersect;
-  filter:drop-shadow(0 0 24px rgba(76,99,255,.7));
-  animation:breathe 6s ease-in-out infinite;
+
+/* ---------- Shop logo ---------- */
+.shop-logo-wrap{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:18px 14px 6px;
+  animation:rise .5s cubic-bezier(.2,.8,.2,1) both;
 }
-@keyframes breathe{50%{opacity:.58;transform:scale(1.02)}}
-.logo .z1{
-  font:900 clamp(58px,15vw,150px)/.9 Montserrat,sans-serif;
+.shop-logo{
+  width:88px;height:88px;border-radius:24px;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,rgba(40,48,104,.9),rgba(16,20,44,.95));
+  border:1px solid var(--line);
+  box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(76,99,255,.45),inset 0 1px 0 rgba(255,255,255,.1);
+  display:grid;place-content:center;cursor:pointer;transition:.25s;
+}
+.shop-logo:hover{transform:scale(1.04)}
+.shop-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.shop-logo .fallback{
+  font:900 42px/1 Montserrat,sans-serif;
   background:linear-gradient(180deg,#fff,#7f8cff 55%,#31e6ff);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  letter-spacing:-2px;
+  filter:drop-shadow(0 0 20px rgba(76,99,255,.8));
 }
-.logo .z2{font:700 clamp(14px,3.2vw,30px)/1 Reem+Kufi,Cairo,sans-serif;color:#cfd6ff;letter-spacing:.24em;margin-top:.35em}
-.logo .z3{font:600 clamp(10px,2vw,16px)/1 Cairo,sans-serif;color:#8f9bd8;letter-spacing:.3em;margin-top:.6em}
+.shop-logo .edit-dot{
+  position:absolute;bottom:2px;right:2px;width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(140deg,var(--neon),var(--neon2));
+  display:grid;place-content:center;font-size:11px;color:#fff;
+  box-shadow:0 0 12px rgba(76,99,255,.8);border:2px solid rgba(7,7,12,.9);
+}
+.shop-name{
+  font:900 19px/1.2 Cairo,sans-serif;
+  background:linear-gradient(90deg,#fff,#9fb0ff 60%,#31e6ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-align:center;
+}
 
 /* ---------- Shell ---------- */
-.app{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:14px 14px 120px}
+.app{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 14px 120px}
 
-/* Top bar (laptop nav) */
+/* Top bar */
 .topbar{
   display:none;align-items:center;gap:10px;margin-bottom:14px;
   background:var(--glass);border:1px solid var(--line);border-radius:var(--r);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  padding:8px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:8px;
 }
-.brand{display:flex;align-items:center;gap:10px;padding:0 8px;font:800 17px Montserrat,sans-serif}
-.brand .dot{width:34px;height:34px;border-radius:11px;display:grid;place-content:center;
-  background:linear-gradient(140deg,var(--neon),var(--neon2));box-shadow:0 0 22px rgba(76,99,255,.75);font:900 18px Montserrat}
 .nav{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
 .nav button{padding:9px 16px;border-radius:12px;font:700 14px Cairo,sans-serif;color:var(--mut);transition:.2s}
 .nav button.on{color:#fff;background:linear-gradient(140deg,rgba(76,99,255,.9),rgba(138,91,255,.85));box-shadow:0 6px 20px rgba(76,99,255,.45)}
@@ -118,6 +128,13 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
 .btn.ok{background:linear-gradient(140deg,#2bb673,#5ee0a0);box-shadow:0 8px 24px rgba(94,224,160,.3)}
 .btn.bad{background:linear-gradient(140deg,#b63344,#ff7b8a);box-shadow:0 8px 24px rgba(255,123,138,.3)}
 .btn[disabled]{opacity:.5;pointer-events:none}
+.btn.scan{
+  width:52px;padding:0;display:grid;place-content:center;font-size:22px;
+  background:linear-gradient(140deg,rgba(76,99,255,.35),rgba(138,91,255,.3));
+  border:1px solid var(--line);box-shadow:none;
+}
+.btn.wa{background:linear-gradient(140deg,#1faa53,#25d366);box-shadow:0 8px 24px rgba(37,211,102,.35)}
+.btn.inv{background:linear-gradient(140deg,#c98a2b,#ffc766);box-shadow:0 8px 24px rgba(255,199,102,.35);color:#1a1206}
 
 /* Loader */
 .loader{display:flex;justify-content:center;gap:6px;padding:18px}
@@ -142,8 +159,7 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
 .card::after{
   content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
   background:linear-gradient(105deg,transparent,rgba(255,255,255,.22),transparent);
-  animation:shine 2.6s ease-in-out .35s 2;
-  pointer-events:none;
+  animation:shine 2.6s ease-in-out .35s 2;pointer-events:none;
 }
 @keyframes shine{to{left:130%}}
 .card-head{display:flex;align-items:flex-start;gap:12px;position:relative;z-index:1}
@@ -181,7 +197,7 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
 .cell .v.ltr{direction:ltr;text-align:right;font-family:Montserrat,sans-serif}
 .cell.full{grid-column:1/-1}
 
-/* History timeline */
+/* Timeline */
 .tl{list-style:none;margin:12px 0 0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;right:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--neon),var(--neon2),transparent)}
 .tl li{position:relative;padding:0 30px 14px 0}
@@ -192,7 +208,11 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
 .tl .d{font:700 14px Cairo,sans-serif}
 .tl .p{font:800 13px Cairo,sans-serif;color:var(--ok)}
 
-/* ---------- Money : USD ONLY ---------- */
+/* Share row */
+.share-row{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;flex-wrap:wrap}
+.share-row .btn{flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* Money : USD */
 .money{font:800 16px Montserrat,sans-serif;direction:ltr;text-align:right;font-variant-numeric:tabular-nums;color:#fff}
 .money .cur{font:600 .68em Montserrat,sans-serif;color:var(--cyan);margin-inline-start:.18em}
 .money.big{font-size:22px}
@@ -221,6 +241,8 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
 .field input:focus,.field select:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(76,99,255,.18)}
 .field input[dir=ltr]{direction:ltr;text-align:right;font-family:Montserrat,sans-serif;letter-spacing:.04em}
 .hint{font:600 11px Cairo,sans-serif;color:var(--mut);margin-top:-2px}
+.imei-row{display:flex;gap:8px;align-items:stretch}
+.imei-row input{flex:1;min-width:0}
 
 /* Rows */
 .row{
@@ -232,13 +254,13 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
 .row .t{font:800 14px Cairo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .s{font:600 11.5px Cairo,sans-serif;color:var(--mut);direction:ltr;text-align:right;margin-top:2px}
 .row .amt{font:800 14px Montserrat,sans-serif;direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
-.row .amt .cur{font:600 .72em Montserrat,sans-serif;color:var(--cyan);margin-inline-start:.12em}
 .row .acts{display:flex;gap:5px}
 .iconbtn{width:34px;height:34px;border-radius:10px;display:grid;place-content:center;font-size:15px;
   background:rgba(255,255,255,.06);border:1px solid var(--line);transition:.2s}
 .iconbtn:active{transform:scale(.9)}
 .iconbtn.g{color:var(--ok);border-color:rgba(94,224,160,.4)}
 .iconbtn.r{color:var(--bad);border-color:rgba(255,123,138,.4)}
+.iconbtn.b{color:#9fb0ff;border-color:rgba(140,156,255,.4)}
 
 /* Toast */
 .toast{
@@ -254,7 +276,7 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
 .toast.ok{border-color:rgba(94,224,160,.55);color:var(--ok)}
 .toast.bad{border-color:rgba(255,123,138,.55);color:var(--bad)}
 
-/* Bottom dock (phone) */
+/* Bottom dock */
 .dock{
   position:fixed;bottom:0;left:0;right:0;z-index:50;
   padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));
@@ -272,7 +294,7 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
 .empty{text-align:center;color:var(--mut);font:600 13px Cairo,sans-serif;padding:26px 10px}
 .empty .e{font-size:34px;display:block;margin-bottom:8px;opacity:.5}
 
-/* Sync status pill */
+/* Sync pill */
 .sync{
   position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
   z-index:60;font:700 11px Cairo,sans-serif;padding:5px 13px;border-radius:999px;
@@ -284,7 +306,90 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
 .sync.bad .d{background:var(--bad);box-shadow:0 0 8px var(--bad)}
 .sync.hide{opacity:0;transform:translateX(-50%) translateY(-12px)}
 
-/* Laptop */
+/* ============================================================
+   INVOICE (print / overlay)
+   ============================================================ */
+#invoiceOverlay{
+  position:fixed;inset:0;z-index:200;background:rgba(4,5,12,.92);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:20px 14px calc(20px + env(safe-area-inset-bottom,0px));
+  overflow-y:auto;animation:fadeIn .3s both;
+}
+@keyframes fadeIn{from{opacity:0}}
+.invoice-paper{
+  width:100%;max-width:420px;background:#fff;color:#111;
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.7);
+  font-family:Cairo,sans-serif;
+  animation:paperIn .5s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes paperIn{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.inv-head{
+  padding:20px 18px 16px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#1c2352,#0d1030);
+  color:#fff;
+}
+.inv-head::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 60% at 50% 30%,rgba(76,99,255,.5),transparent 70%);
+}
+.inv-head > *{position:relative;z-index:1}
+.inv-logo{
+  width:56px;height:56px;border-radius:16px;margin:0 auto 8px;
+  display:grid;place-content:center;overflow:hidden;
+  background:linear-gradient(140deg,#4c63ff,#8a5bff);
+  box-shadow:0 0 22px rgba(76,99,255,.6);
+  font:900 26px Montserrat,sans-serif;color:#fff;
+}
+.inv-logo img{width:100%;height:100%;object-fit:cover}
+.inv-shop{font:900 18px Cairo,sans-serif;letter-spacing:.02em}
+.inv-tag{font:600 10.5px Cairo,sans-serif;color:#aab0d6;letter-spacing:.14em;margin-top:2px}
+.inv-title{
+  margin-top:12px;display:inline-block;padding:4px 16px;border-radius:999px;
+  font:800 12px Cairo,sans-serif;
+  background:rgba(255,199,102,.18);border:1px solid rgba(255,199,102,.5);color:#ffc766;
+}
+.inv-meta{
+  display:flex;justify-content:space-between;padding:12px 18px;
+  font:600 11.5px Cairo,sans-serif;color:#555;border-bottom:1px dashed #cfd3e6;
+}
+.inv-meta b{color:#111;font-weight:800}
+.inv-body{padding:14px 18px}
+.inv-row{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  padding:7px 0;font-size:13px;
+}
+.inv-row .k{color:#666;font-weight:600;flex:0 0 auto}
+.inv-row .v{font-weight:800;color:#111;direction:ltr;text-align:left;text-align:right;word-break:break-word}
+.inv-row .v.ltr{font-family:Montserrat,sans-serif}
+.inv-divider{height:1px;background:#e6e8f4;margin:8px 0}
+.inv-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 18px;background:#f6f7fb;border-top:1px solid #e6e8f4;
+}
+.inv-total .k{font:800 13px Cairo,sans-serif;color:#333}
+.inv-total .v{font:900 22px Montserrat,sans-serif;color:#111;direction:ltr}
+.inv-total .v .cur{font:600 .6em;color:#4c63ff;margin-inline-start:.15em}
+.inv-foot{
+  padding:14px 18px;text-align:center;font:600 10.5px Cairo,sans-serif;
+  color:#888;border-top:1px dashed #cfd3e6;line-height:1.6;
+}
+.inv-foot b{color:#4c63ff}
+.inv-actions{
+  width:100%;max-width:420px;display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;
+}
+.inv-actions .btn{flex:1;min-width:110px}
+
+/* print */
+@media print{
+  body *{visibility:hidden!important}
+  #invoiceOverlay, #invoiceOverlay *{visibility:visible!important}
+  #invoiceOverlay{position:absolute!important;inset:0!important;background:#fff!important;padding:0!important;overflow:visible!important}
+  .inv-actions{display:none!important}
+  .invoice-paper{box-shadow:none!important;border-radius:0!important;max-width:none!important;width:100%!important}
+}
+
 @media(min-width:820px){
   .topbar{display:flex}
   .dock{display:none}
@@ -301,28 +406,32 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
 </head>
 <body>
 
-<div class="bg" aria-hidden="true">
-  <div class="logo">
-    <div class="z1">Z</div>
-    <div class="z2">ZAHWE ONE</div>
-    <div class="z3">MOBILE</div>
-  </div>
-</div>
+<div class="bg" aria-hidden="true"></div>
 
-<!-- Sync status pill -->
+<!-- Sync status -->
 <div class="sync" id="syncPill"><span class="d"></span><span id="syncText">جاري الاتصال…</span></div>
+
+<!-- Shop logo -->
+<div class="shop-logo-wrap" id="shopLogoWrap">
+  <div class="shop-logo" id="shopLogo" title="اضغط لتغيير الصورة">
+    <span class="fallback" id="shopLogoFallback">Z</span>
+    <img id="shopLogoImg" hidden alt="">
+    <div class="edit-dot">✎</div>
+  </div>
+  <div class="shop-name" id="shopName">Zahwe One Mobile</div>
+</div>
 
 <div class="app">
 
   <!-- Laptop top nav -->
   <div class="topbar">
-    <div class="brand"><span class="dot">Z</span> Zahwe One Mobile</div>
     <div class="nav" id="navTop">
       <button data-tab="search" class="on">البحث</button>
       <button data-tab="buy">شراء</button>
       <button data-tab="sell">بيع</button>
       <button data-tab="debts">الديون</button>
       <button data-tab="profit">الأرباح</button>
+      <button data-tab="settings">⚙️</button>
     </div>
   </div>
 
@@ -330,14 +439,14 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
   <section id="tab-search">
     <div class="panel hero">
       <h2><span class="ic">🔍</span> بحث عن جهاز</h2>
-      <p class="sub">اكتب رقم الـ IMEI لتظهر كل معلومات الجهاز وسجله</p>
+      <p class="sub">اكتب رقم الـ IMEI أو امسحه بالكاميرا</p>
       <div class="searchbox">
         <input id="imeiInput" type="tel" inputmode="numeric" maxlength="17"
                placeholder="IMEI (15 رقم)" autocomplete="off">
+        <button class="btn scan" id="scanSearchBtn" title="مسح بالكاميرا">📷</button>
         <button class="btn" id="searchBtn">بحث</button>
       </div>
     </div>
-
     <div id="searchResult"></div>
   </section>
 
@@ -345,23 +454,18 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
   <section id="tab-buy" hidden>
     <div class="panel">
       <h2><span class="ic">📥</span> شراء جهاز</h2>
-      <p class="sub">سجّل جهاز جديد داخل المحل — الأسعار بالدولار</p>
+      <p class="sub">سجّل جهاز جديد — الأسعار بالدولار</p>
       <form class="form" id="buyForm" autocomplete="off">
         <div class="field full">
           <label>IMEI</label>
-          <input name="imei" dir="ltr" inputmode="numeric" maxlength="17" placeholder="15 رقم" required>
-          <div class="hint">بعد الإدخال يظهر الجهاز تلقائياً إذا كان موجوداً</div>
+          <div class="imei-row">
+            <input name="imei" dir="ltr" inputmode="numeric" maxlength="17" placeholder="15 رقم" required>
+            <button type="button" class="btn scan" id="scanBuyBtn" title="مسح بالكاميرا">📷</button>
+          </div>
         </div>
-        <div class="field">
-          <label>الموديل</label>
-          <input name="model" placeholder="iPhone 13 Pro" required>
-        </div>
-        <div class="field">
-          <label>اللون / السعة</label>
-          <input name="variant" placeholder="أسود 256GB">
-        </div>
-        <div class="field">
-          <label>الحالة</label>
+        <div class="field"><label>الموديل</label><input name="model" placeholder="iPhone 13 Pro" required></div>
+        <div class="field"><label>اللون / السعة</label><input name="variant" placeholder="أسود 256GB"></div>
+        <div class="field"><label>الحالة</label>
           <select name="condition">
             <option value="جديد">جديد</option>
             <option value="مستعمل">مستعمل</option>
@@ -369,22 +473,10 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
             <option value="يحتاج تصليح">يحتاج تصليح</option>
           </select>
         </div>
-        <div class="field">
-          <label>سعر الشراء ($)</label>
-          <input name="buyPrice" dir="ltr" type="number" inputmode="decimal" placeholder="0" required>
-        </div>
-        <div class="field">
-          <label>سعر البيع المتوقع ($)</label>
-          <input name="expected" dir="ltr" type="number" inputmode="decimal" placeholder="0">
-        </div>
-        <div class="field">
-          <label>المصدر / البائع</label>
-          <input name="source" placeholder="اسم البائع">
-        </div>
-        <div class="field">
-          <label>تاريخ الشراء</label>
-          <input name="date" type="date" dir="ltr">
-        </div>
+        <div class="field"><label>سعر الشراء ($)</label><input name="buyPrice" dir="ltr" type="number" inputmode="decimal" placeholder="0" required></div>
+        <div class="field"><label>سعر البيع المتوقع ($)</label><input name="expected" dir="ltr" type="number" inputmode="decimal" placeholder="0"></div>
+        <div class="field"><label>المصدر / البائع</label><input name="source" placeholder="اسم البائع"></div>
+        <div class="field"><label>تاريخ الشراء</label><input name="date" type="date" dir="ltr"></div>
         <div class="field full">
           <button class="btn ok" type="submit" style="width:100%">＋ إضافة الجهاز للمخزون</button>
         </div>
@@ -396,39 +488,18 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
   <section id="tab-sell" hidden>
     <div class="panel">
       <h2><span class="ic">📤</span> بيع جهاز</h2>
-      <p class="sub">اختر جهازاً من المخزون وسجّل عملية البيع</p>
+      <p class="sub">اختر جهازاً وسجّل البيع — بتطلعلك فاتورة</p>
       <form class="form" id="sellForm" autocomplete="off">
-        <div class="field full">
-          <label>الجهاز (IMEI)</label>
-          <select name="imei" id="sellImei" required></select>
-        </div>
-        <div class="field" id="sellInfoWrap" hidden>
-          <label>الجهاز</label>
-          <input id="sellInfo" disabled>
-        </div>
-        <div class="field">
-          <label>سعر البيع ($)</label>
-          <input name="sellPrice" dir="ltr" type="number" inputmode="decimal" placeholder="0" required>
-        </div>
-        <div class="field">
-          <label>الزبون</label>
-          <input name="customer" placeholder="اسم الزبون">
-        </div>
-        <div class="field">
-          <label>المدفوع ($)</label>
-          <input name="paid" dir="ltr" type="number" inputmode="decimal" placeholder="0">
-          <div class="hint">الباقي دين تلقائي</div>
-        </div>
-        <div class="field">
-          <label>تاريخ البيع</label>
-          <input name="date" type="date" dir="ltr">
-        </div>
-        <div class="field full">
-          <button class="btn" type="submit" style="width:100%">✓ تأكيد البيع</button>
-        </div>
+        <div class="field full"><label>الجهاز (IMEI)</label><select name="imei" id="sellImei" required></select></div>
+        <div class="field" id="sellInfoWrap" hidden><label>الجهاز</label><input id="sellInfo" disabled></div>
+        <div class="field"><label>سعر البيع ($)</label><input name="sellPrice" dir="ltr" type="number" inputmode="decimal" placeholder="0" required></div>
+        <div class="field"><label>الزبون</label><input name="customer" placeholder="اسم الزبون"></div>
+        <div class="field"><label>المدفوع ($)</label><input name="paid" dir="ltr" type="number" inputmode="decimal" placeholder="0"><div class="hint">الباقي دين تلقائي</div></div>
+        <div class="field"><label>رقم الزبون (واتساب)</label><input name="phone" dir="ltr" inputmode="tel" placeholder="96170123456"></div>
+        <div class="field"><label>تاريخ البيع</label><input name="date" type="date" dir="ltr"></div>
+        <div class="field full"><button class="btn" type="submit" style="width:100%">✓ تأكيد البيع + فاتورة</button></div>
       </form>
     </div>
-
     <div class="panel">
       <h2><span class="ic">📦</span> المخزون الحالي</h2>
       <div id="stockList"></div>
@@ -466,6 +537,21 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
     </div>
   </section>
 
+  <!-- ===== SETTINGS ===== -->
+  <section id="tab-settings" hidden>
+    <div class="panel">
+      <h2><span class="ic">⚙️</span> الإعدادات</h2>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn ghost" id="btnChangePass">🔒 تغيير الـ Passcode</button>
+        <button class="btn ghost" id="btnResetPass">🗝️ إعادة تعيين الـ Passcode</button>
+        <button class="btn ghost" id="btnChangeLogo">🖼️ تغيير شعار المحل</button>
+        <button class="btn ghost" id="btnChangeName">✏️ تغيير اسم المحل</button>
+        <button class="btn bad" id="btnLock">🔐 قفل التطبيق الآن</button>
+      </div>
+      <p class="sub" style="margin-top:14px">الإصدار 1.0 — بياناتك محفوظة في Firestore</p>
+    </div>
+  </section>
+
 </div>
 
 <!-- Phone dock -->
@@ -475,18 +561,52 @@ h2 .ic{width:30px;height:30px;border-radius:10px;display:grid;place-content:cent
   <button data-tab="sell"><span class="i">📤</span>بيع</button>
   <button data-tab="debts"><span class="i">💸</span>ديون</button>
   <button data-tab="profit"><span class="i">📊</span>أرباح</button>
+  <button data-tab="settings"><span class="i">⚙️</span>إعدادات</button>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <!-- ============================================================
-     FIREBASE (module)
+     INVOICE OVERLAY (hidden, built dynamically)
+     ============================================================ -->
+<div id="invoiceOverlay" hidden>
+  <div class="invoice-paper" id="invoicePaper"></div>
+  <div class="inv-actions">
+    <button class="btn inv" id="invPrint">🖨️ طباعة</button>
+    <button class="btn wa" id="invWa">💬 إرسال WhatsApp</button>
+    <button class="btn ghost" id="invClose">إغلاق</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     PASSCODE GATE
+     ============================================================ -->
+<div id="lockGate" hidden style="
+  position:fixed;inset:0;z-index:300;background:rgba(4,5,12,.97);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;backdrop-filter:blur(10px);">
+  <div style="width:78px;height:78px;border-radius:22px;display:grid;place-content:center;
+    background:linear-gradient(140deg,var(--neon),var(--neon2));
+    box-shadow:0 0 40px rgba(76,99,255,.7);font:900 36px Montserrat;margin-bottom:16px">Z</div>
+  <div style="font:800 17px Cairo;margin-bottom:4px">Zahwe One Mobile</div>
+  <div style="font:600 12px Cairo;color:var(--mut);margin-bottom:20px">أدخل الـ Passcode</div>
+  <input id="lockInput" type="password" inputmode="numeric" maxlength="8"
+    style="width:100%;max-width:280px;background:rgba(8,10,26,.8);border:1px solid var(--line);
+    border-radius:14px;padding:14px;text-align:center;font:800 22px Montserrat;letter-spacing:.4em;
+    color:var(--fg);direction:ltr">
+  <div id="lockError" style="font:700 12px Cairo;color:var(--bad);margin-top:10px;height:18px"></div>
+  <button class="btn ok" id="lockUnlock" style="margin-top:12px;width:100%;max-width:280px">فتح</button>
+  <button class="btn ghost sm" id="lockForgot" style="margin-top:12px">نسيت الـ Passcode؟</button>
+</div>
+
+<!-- ============================================================
+     FIREBASE
      ============================================================ -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc,
-  enableIndexedDbPersistence, serverTimestamp
+  enableIndexedDbPersistence, serverTimestamp, getDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -500,14 +620,12 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db  = getFirestore(app);
-
-/* offline cache — يشتغل بلا نت ويزامن لما يرجع */
 enableIndexedDbPersistence(db).catch(() => {});
 
 const devicesCol = collection(db, "devices");
 const txCol      = collection(db, "transactions");
+const settingsDoc = doc(db, "settings", "shop");
 
-/* ---- sync pill ---- */
 function setSync(state, text){
   const pill = document.getElementById("syncPill");
   const t = document.getElementById("syncText");
@@ -519,41 +637,42 @@ function setSync(state, text){
   if (state === "ok") window._syncH = setTimeout(() => pill.classList.add("hide"), 2200);
 }
 
-/* ---- realtime: devices ---- */
 onSnapshot(devicesCol, snap => {
   const list = [];
   snap.forEach(d => list.push({ ...d.data(), _id: d.id }));
   window.dispatchEvent(new CustomEvent("zom:devices", { detail: list }));
   setSync("ok", "متزامن ✓");
-}, err => {
-  console.warn("devices sync:", err);
-  setSync("bad", "خطأ بالاتصال");
-});
+}, err => { console.warn(err); setSync("bad", "خطأ بالاتصال"); });
 
-/* ---- realtime: transactions ---- */
 onSnapshot(txCol, snap => {
   const list = [];
   snap.forEach(d => list.push({ ...d.data(), _id: d.id }));
   window.dispatchEvent(new CustomEvent("zom:tx", { detail: list }));
-}, err => console.warn("tx sync:", err));
+}, err => console.warn(err));
 
-/* ---- helpers ---- */
+/* settings doc (shop name, logo, passcode) */
+onSnapshot(settingsDoc, snap => {
+  const data = snap.exists() ? snap.data() : {};
+  window.dispatchEvent(new CustomEvent("zom:settings", { detail: data }));
+}, err => console.warn(err));
+
 window.ZOM = {
   async saveDevice(dev){
-    await setDoc(doc(db, "devices", dev.imei), {
-      ...dev, updatedAt: serverTimestamp()
-    }, { merge: true });
+    await setDoc(doc(db, "devices", dev.imei), { ...dev, updatedAt: serverTimestamp() }, { merge: true });
   },
   async deleteDevice(imei){
     await deleteDoc(doc(db, "devices", imei));
   },
   async saveTx(tx){
     const id = tx.id || (tx.imei + "_" + tx.type + "_" + Date.now());
-    await setDoc(doc(db, "transactions", id), {
-      ...tx, id, createdAt: serverTimestamp()
-    }, { merge: true });
+    await setDoc(doc(db, "transactions", id), { ...tx, id, createdAt: serverTimestamp() }, { merge: true });
   },
-  ready: true
+  async deleteTx(id){
+    await deleteDoc(doc(db, "transactions", id));
+  },
+  async saveSettings(patch){
+    await setDoc(settingsDoc, { ...patch, updatedAt: serverTimestamp() }, { merge: true });
+  }
 };
 setSync("", "جاري الاتصال…");
 </script>
@@ -564,18 +683,18 @@ setSync("", "جاري الاتصال…");
 <script>
 let devices = [];
 let tx = [];
+let settings = { shopName:'Zahwe One Mobile', logoDataUrl:'', passcode:'' };
 
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => new Date().toISOString().slice(0,10);
 
-/* USD formatter */
 function usd(n){
   const v = Math.round((+n || 0) * 100) / 100;
   return '$' + new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(v);
 }
 function money(n){ return `<span class="usd">${usd(n)}</span>`; }
-const today = () => new Date().toISOString().slice(0,10);
-const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function toast(msg, type='ok'){
   const t = $('#toast');
@@ -585,7 +704,7 @@ function toast(msg, type='ok'){
   t._h = setTimeout(() => t.className = 'toast ' + type, 2400);
 }
 
-/* ---------- Firebase bridge ---------- */
+/* ---------- Firebase events ---------- */
 window.addEventListener("zom:devices", e => {
   devices = e.detail || [];
   const open = tabs.find(t => !$('#tab-' + t).hidden);
@@ -599,28 +718,41 @@ window.addEventListener("zom:tx", e => {
   const open = tabs.find(t => !$('#tab-' + t).hidden);
   if (open === 'profit') renderProfit();
 });
+window.addEventListener("zom:settings", e => {
+  settings = Object.assign({ shopName:'Zahwe One Mobile', logoDataUrl:'', passcode:'' }, e.detail || {});
+  applySettings();
+});
 
-/* persist helpers (fallback to localStorage if Firebase not loaded yet) */
+/* ---------- persist (with local fallback) ---------- */
 async function persistDevice(d){
   if (window.ZOM?.saveDevice) { try { await window.ZOM.saveDevice(d); return; } catch(e){ console.warn(e); } }
-  try{
-    const arr = JSON.parse(localStorage.getItem('zom_devices_fb') || '[]');
-    const i = arr.findIndex(x => x.imei === d.imei);
-    if (i >= 0) arr[i] = d; else arr.push(d);
-    localStorage.setItem('zom_devices_fb', JSON.stringify(arr));
-  }catch(e){}
 }
 async function persistTx(t){
   if (window.ZOM?.saveTx) { try { await window.ZOM.saveTx(t); return; } catch(e){ console.warn(e); } }
-  try{
-    const arr = JSON.parse(localStorage.getItem('zom_tx_fb') || '[]');
-    arr.push(t);
-    localStorage.setItem('zom_tx_fb', JSON.stringify(arr));
-  }catch(e){}
+}
+async function persistSettings(patch){
+  if (window.ZOM?.saveSettings) { try { await window.ZOM.saveSettings(patch); return; } catch(e){ console.warn(e); } }
+  try { localStorage.setItem('zom_settings', JSON.stringify(Object.assign(settings, patch))); } catch(e){}
+}
+
+/* ---------- apply settings to UI ---------- */
+function applySettings(){
+  $('#shopName').textContent = settings.shopName || 'Zahwe One Mobile';
+  const img = $('#shopLogoImg');
+  const fb  = $('#shopLogoFallback');
+  if (settings.logoDataUrl){
+    img.src = settings.logoDataUrl;
+    img.hidden = false;
+    fb.hidden = true;
+  } else {
+    img.hidden = true;
+    fb.hidden = false;
+    fb.textContent = (settings.shopName || 'Z').trim().charAt(0).toUpperCase();
+  }
 }
 
 /* ---------- Navigation ---------- */
-const tabs = ['search','buy','sell','debts','profit'];
+const tabs = ['search','buy','sell','debts','profit','settings'];
 function go(tab){
   tabs.forEach(t => { $('#tab-' + t).hidden = (t !== tab); });
   $$('#navDock button, #navTop button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
@@ -631,7 +763,90 @@ function go(tab){
 }
 $$('#navDock button, #navTop button').forEach(b => b.addEventListener('click', () => go(b.dataset.tab)));
 
-/* ---------- SEARCH ---------- */
+/* ============================================================
+   SCAN IMEI (camera)
+   ============================================================ */
+let scannerStream = null;
+let scannerEl = null;
+
+async function openScanner(){
+  if (scannerEl) return; // already open
+  const wrap = document.createElement('div');
+  wrap.id = 'scannerWrap';
+  wrap.innerHTML = `
+    <div style="position:fixed;inset:0;z-index:250;background:#000;display:flex;flex-direction:column">
+      <video id="scanVideo" autoplay playsinline style="flex:1;object-fit:cover;width:100%"></video>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none">
+        <div style="width:75%;aspect-ratio:1;border:2px solid rgba(76,99,255,.9);border-radius:20px;
+          box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 0 40px rgba(76,99,255,.8)"></div>
+      </div>
+      <div style="position:absolute;top:0;left:0;right:0;padding:14px;display:flex;justify-content:space-between;
+        background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)">
+        <div style="font:800 14px Cairo;color:#fff">📷 وجّه الكاميرا على باركود الـ IMEI</div>
+        <button id="scanClose" class="btn sm ghost" style="color:#fff">إلغاء</button>
+      </div>
+    </div>`;
+  document.body.appendChild(wrap);
+  scannerEl = wrap;
+
+  try {
+    scannerStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } },
+      audio: false
+    });
+    const v = $('#scanVideo');
+    v.srcObject = scannerStream;
+
+    const onFound = (text) => {
+      const digits = (text || '').replace(/\D/g,'').slice(0,17);
+      if (digits.length >= 8){
+        closeScanner();
+        const t = document.querySelector('#imeiInput');
+        if (t){
+          t.value = digits;
+          t.dispatchEvent(new Event('input'));
+          renderSearch();
+        }
+        const bf = document.querySelector('#buyForm [name=imei]');
+        if (bf && !bf.value){ bf.value = digits; bf.dispatchEvent(new Event('input')); }
+        toast('✓ تم المسح: ' + digits);
+      }
+    };
+
+    if ('BarcodeDetector' in window){
+      const detector = new BarcodeDetector({ formats:['code_128','ean_13','code_39','qr_code'] });
+      const tick = async () => {
+        if (!scannerEl) return;
+        try {
+          const codes = await detector.detect(v);
+          if (codes.length) return onFound(codes[0].rawValue);
+        } catch(e){}
+        requestAnimationFrame(tick);
+      };
+      tick();
+    } else {
+      toast('المسح التلقائي غير مدعوم — اكتب الـ IMEI يدوياً', 'bad');
+      closeScanner();
+    }
+  } catch(err){
+    toast('ما في صلاحية كاميرا', 'bad');
+    closeScanner();
+  }
+}
+function closeScanner(){
+  if (!scannerEl) return;
+  if (scannerStream){ scannerStream.getTracks().forEach(t => t.stop()); scannerStream = null; }
+  scannerEl.remove(); scannerEl = null;
+}
+document.body.addEventListener('click', e => {
+  if (e.target.id === 'scanClose') closeScanner();
+});
+$('#scanSearchBtn').addEventListener('click', openScanner);
+$('#scanBuyBtn').addEventListener('click', openScanner);
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
 const searchResult = $('#searchResult');
 const findDevice = imei => devices.find(d => d.imei === imei.trim());
 
@@ -666,9 +881,7 @@ function buildDeviceCard(d){
   hist.push(`<li><div class="t">${esc(d.date || '—')}</div><div class="d">شراء من ${esc(d.source || '—')}</div><div class="p" style="color:var(--bad)">− ${usd(d.buyPrice)}</div></li>`);
   if (sold){
     hist.push(`<li><div class="t">${esc(d.soldDate || '—')}</div><div class="d">بيع لـ ${esc(d.customer || '—')}</div><div class="p">+ ${usd(d.sellPrice)}</div></li>`);
-    if (debt > 0){
-      hist.push(`<li><div class="t">دين</div><div class="d">الباقي على الزبون</div><div class="p" style="color:var(--warn)">${usd(debt)}</div></li>`);
-    }
+    if (debt > 0) hist.push(`<li><div class="t">دين</div><div class="d">الباقي على الزبون</div><div class="p" style="color:var(--warn)">${usd(debt)}</div></li>`);
   }
   return `
   <div class="card" id="devCard">
@@ -698,6 +911,10 @@ function buildDeviceCard(d){
       <div style="font:800 13px Cairo,sans-serif;margin-bottom:6px">📜 سجل الجهاز</div>
       <ul class="tl">${hist.join('')}</ul>
     </div>
+    ${sold ? `
+    <div class="share-row">
+      <button class="btn inv" onclick="showInvoice('${d.imei}')">🧾 فاتورة</button>
+    </div>` : ''}
   </div>`;
 }
 
@@ -709,7 +926,9 @@ $('#imeiInput').addEventListener('input', () => {
   window._si = setTimeout(renderSearch, 500);
 });
 
-/* ---------- BUY ---------- */
+/* ============================================================
+   BUY
+   ============================================================ */
 const buyForm = $('#buyForm');
 buyForm.date.value = today();
 
@@ -729,29 +948,28 @@ buyForm.addEventListener('submit', async e => {
   if (imei.length < 8){ toast('IMEI غير صحيح', 'bad'); return; }
   if (findDevice(imei)){ toast('هذا الـ IMEI مسجّل من قبل', 'bad'); return; }
 
-  const btn = f.querySelector('button[type=submit]');
-  btn.disabled = true;
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
 
   const newDev = {
     imei, model:f.model.value.trim(), variant:f.variant.value.trim(),
     condition:f.condition.value, buyPrice:+f.buyPrice.value || 0,
     expected:+f.expected.value || 0, source:f.source.value.trim(),
     date:f.date.value || today(), status:'stock',
-    sellPrice:0, customer:'', paid:0, soldDate:''
+    sellPrice:0, customer:'', paid:0, soldDate:'', phone:''
   };
   const newTx = { type:'buy', imei, model:newDev.model, amount:newDev.buyPrice, date:newDev.date };
 
-  devices.push(newDev);
-  tx.push(newTx);
-  await persistDevice(newDev);
-  await persistTx(newTx);
+  devices.push(newDev); tx.push(newTx);
+  await persistDevice(newDev); await persistTx(newTx);
 
   f.imei.value=''; f.model.value=''; f.variant.value=''; f.buyPrice.value=''; f.expected.value=''; f.source.value='';
   btn.disabled = false;
   toast('✓ تم إضافة الجهاز للمخزون');
 });
 
-/* ---------- SELL ---------- */
+/* ============================================================
+   SELL + INVOICE
+   ============================================================ */
 const sellForm = $('#sellForm');
 sellForm.date.value = today();
 
@@ -773,6 +991,10 @@ function renderStock(){
           <div class="s">${esc(d.imei)}</div>
         </div>
         <div class="amt">${usd(d.buyPrice)}</div>
+        <div class="acts">
+          <button class="iconbtn b" onclick="editDevice('${d.imei}')" title="تعديل">✎</button>
+          <button class="iconbtn r" onclick="deleteDevice('${d.imei}')" title="حذف">🗑</button>
+        </div>
       </div>`).join('')
     : `<div class="empty"><span class="e">📦</span>المخزون فارغ</div>`;
 }
@@ -793,30 +1015,166 @@ sellForm.addEventListener('submit', async e => {
   const paid = +f.paid.value || 0;
   if (sellPrice <= 0){ toast('أدخل سعر البيع', 'bad'); return; }
 
-  const btn = f.querySelector('button[type=submit]');
-  btn.disabled = true;
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
 
   d.status = 'sold';
   d.sellPrice = sellPrice;
   d.customer = f.customer.value.trim();
   d.paid = Math.min(paid, sellPrice);
   d.soldDate = f.date.value || today();
+  d.phone = f.phone.value.trim();
 
   const newTx = { type:'sell', imei:d.imei, model:d.model, amount:sellPrice, date:d.soldDate };
   tx.push(newTx);
-  await persistDevice(d);
-  await persistTx(newTx);
+  await persistDevice(d); await persistTx(newTx);
 
-  f.sellPrice.value=''; f.customer.value=''; f.paid.value='';
+  f.sellPrice.value=''; f.customer.value=''; f.paid.value=''; f.phone.value='';
   $('#sellInfoWrap').hidden = true;
   btn.disabled = false;
   renderStock();
 
   const debt = sellPrice - d.paid;
   toast(debt > 0 ? `✓ تم البيع — دين ${usd(debt)}` : '✓ تم البيع كامل');
+
+  /* open invoice right away */
+  showInvoice(d.imei);
 });
 
-/* ---------- DEBTS ---------- */
+/* ============================================================
+   INVOICE
+   ============================================================ */
+let currentInvoiceImei = null;
+
+function showInvoice(imei){
+  const d = findDevice(imei);
+  if (!d) return;
+  currentInvoiceImei = imei;
+
+  const sold = d.status === 'sold';
+  const total = sold ? d.sellPrice : (d.expected || 0);
+  const paid  = sold ? (d.paid || 0) : 0;
+  const debt  = sold ? Math.max(0, total - paid) : 0;
+  const logoHtml = settings.logoDataUrl
+    ? `<img src="${settings.logoDataUrl}" alt="">`
+    : esc((settings.shopName || 'Z').charAt(0).toUpperCase());
+
+  const invNo = (d.imei || '').slice(-6) + '-' + (d.soldDate || d.date || '').replace(/-/g,'');
+
+  $('#invoicePaper').innerHTML = `
+    <div class="inv-head">
+      <div class="inv-logo">${logoHtml}</div>
+      <div class="inv-shop">${esc(settings.shopName || 'Zahwe One Mobile')}</div>
+      <div class="inv-tag">PHONE SHOP · LEBANON</div>
+      <div class="inv-title">${sold ? 'فاتورة بيع' : 'عرض سعر'}</div>
+    </div>
+
+    <div class="inv-meta">
+      <span>رقم: <b>${esc(invNo)}</b></span>
+      <span>التاريخ: <b>${esc(d.soldDate || d.date || today())}</b></span>
+    </div>
+
+    <div class="inv-body">
+      <div class="inv-row"><span class="k">الجهاز</span><span class="v">${esc(d.model)}</span></div>
+      ${d.variant ? `<div class="inv-row"><span class="k">اللون / السعة</span><span class="v">${esc(d.variant)}</span></div>` : ''}
+      ${d.condition ? `<div class="inv-row"><span class="k">الحالة</span><span class="v">${esc(d.condition)}</span></div>` : ''}
+      <div class="inv-row"><span class="k">IMEI</span><span class="v ltr">${esc(d.imei)}</span></div>
+      <div class="inv-divider"></div>
+      ${sold && d.customer ? `<div class="inv-row"><span class="k">الزبون</span><span class="v">${esc(d.customer)}</span></div>` : ''}
+      ${sold && d.phone ? `<div class="inv-row"><span class="k">الهاتف</span><span class="v ltr">${esc(d.phone)}</span></div>` : ''}
+      <div class="inv-row"><span class="k">سعر الجهاز</span><span class="v ltr">${usd(total)}</span></div>
+      ${sold ? `<div class="inv-row"><span class="k">المدفوع</span><span class="v ltr">${usd(paid)}</span></div>` : ''}
+      ${sold && debt > 0 ? `<div class="inv-row"><span class="k" style="color:#b63344">الباقي (دين)</span><span class="v ltr" style="color:#b63344">${usd(debt)}</span></div>` : ''}
+    </div>
+
+    <div class="inv-total">
+      <span class="k">${sold && debt > 0 ? 'المطلوب' : 'الإجمالي'}</span>
+      <span class="v">${usd(sold && debt > 0 ? debt : total)}</span>
+    </div>
+
+    <div class="inv-foot">
+      <b>${esc(settings.shopName || 'Zahwe One Mobile')}</b><br>
+      شكراً لثقتكم — الجهاز مكفول حسب شروط المحل<br>
+      <span style="font-size:10px">${esc(d.imei)}</span>
+    </div>
+  `;
+
+  $('#invoiceOverlay').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+$('#invClose').addEventListener('click', () => {
+  $('#invoiceOverlay').hidden = true;
+  document.body.style.overflow = '';
+  currentInvoiceImei = null;
+});
+
+$('#invPrint').addEventListener('click', () => {
+  window.print();
+});
+
+$('#invWa').addEventListener('click', () => {
+  const d = findDevice(currentInvoiceImei);
+  if (!d) return;
+  const sold = d.status === 'sold';
+  const total = sold ? d.sellPrice : (d.expected || 0);
+  const paid = sold ? (d.paid || 0) : 0;
+  const debt = sold ? Math.max(0, total - paid) : 0;
+
+  const lines = [
+    `*${settings.shopName || 'Zahwe One Mobile'}*`,
+    `— فاتورة ${sold ? 'بيع' : 'عرض سعر'} —`,
+    `الجهاز: ${d.model}${d.variant ? ' (' + d.variant + ')' : ''}`,
+    `IMEI: ${d.imei}`,
+    d.condition ? `الحالة: ${d.condition}` : '',
+    `السعر: ${usd(total)}`,
+    sold ? `المدفوع: ${usd(paid)}` : '',
+    sold && debt > 0 ? `الباقي: ${usd(debt)}` : '',
+    `التاريخ: ${d.soldDate || d.date || today()}`,
+    '',
+    'شكراً لثقتكم 🙏'
+  ].filter(Boolean).join('\n');
+
+  const phone = (d.phone || '').replace(/\D/g,'');
+  const url = phone
+    ? `https://wa.me/${phone}?text=${encodeURIComponent(lines)}`
+    : `https://wa.me/?text=${encodeURIComponent(lines)}`;
+  window.open(url, '_blank');
+});
+
+/* ============================================================
+   EDIT / DELETE — devices
+   ============================================================ */
+function editDevice(imei){
+  const d = findDevice(imei);
+  if (!d) return;
+  const model = prompt('الموديل:', d.model); if (model === null) return;
+  const variant = prompt('اللون / السعة:', d.variant || ''); if (variant === null) return;
+  const cond = prompt('الحالة:', d.condition || ''); if (cond === null) return;
+  const buy = prompt('سعر الشراء ($):', d.buyPrice); if (buy === null) return;
+  const exp = prompt('البيع المتوقع ($):', d.expected || 0); if (exp === null) return;
+  const src = prompt('المصدر:', d.source || ''); if (src === null) return;
+
+  d.model = model.trim();
+  d.variant = variant.trim();
+  d.condition = cond.trim();
+  d.buyPrice = +buy || 0;
+  d.expected = +exp || 0;
+  d.source = src.trim();
+  persistDevice(d);
+  toast('✓ تم التعديل');
+}
+
+async function deleteDevice(imei){
+  if (!confirm('تأكيد حذف الجهاز؟')) return;
+  devices = devices.filter(d => d.imei !== imei);
+  if (window.ZOM?.deleteDevice) { try { await window.ZOM.deleteDevice(imei); } catch(e){} }
+  renderStock();
+  toast('🗑 تم الحذف');
+}
+
+/* ============================================================
+   DEBTS
+   ============================================================ */
 function renderDebts(){
   const list = devices.filter(d => d.status === 'sold' && (d.sellPrice - d.paid) > 0);
   const total = list.reduce((s,d) => s + (d.sellPrice - d.paid), 0);
@@ -839,6 +1197,7 @@ function renderDebts(){
       <div class="amt" style="color:var(--warn)">${usd(debt)}</div>
       <div class="acts">
         <button class="iconbtn g" onclick="payDebt('${d.imei}')" title="تسديد كامل">✓</button>
+        <button class="iconbtn b" onclick="showInvoice('${d.imei}')" title="فاتورة">🧾</button>
       </div>
     </div>`;
   }).join('');
@@ -853,7 +1212,9 @@ async function payDebt(imei){
   toast('✓ تم تسديد الدين');
 }
 
-/* ---------- PROFIT ---------- */
+/* ============================================================
+   PROFIT
+   ============================================================ */
 function renderProfit(){
   const sales = tx.filter(t => t.type === 'sell').reduce((s,t) => s + t.amount, 0);
   const buys  = tx.filter(t => t.type === 'buy').reduce((s,t) => s + t.amount, 0);
@@ -879,14 +1240,148 @@ function renderProfit(){
       <div class="amt" style="color:${t.type === 'sell' ? 'var(--ok)' : 'var(--bad)'}">
         ${t.type === 'sell' ? '+' : '−'} ${usd(t.amount)}
       </div>
+      <div class="acts">
+        ${t.type === 'sell' ? `<button class="iconbtn b" onclick="showInvoice('${t.imei}')" title="فاتورة">🧾</button>` : ''}
+        <button class="iconbtn r" onclick="deleteTx('${t._id || t.id}')" title="حذف">🗑</button>
+      </div>
     </div>`).join('');
 }
 
-/* ---------- Init ---------- */
+async function deleteTx(id){
+  if (!id) return;
+  if (!confirm('تأكيد حذف العملية؟')) return;
+  if (window.ZOM?.deleteTx) { try { await window.ZOM.deleteTx(id); } catch(e){} }
+  tx = tx.filter(t => (t._id || t.id) !== id);
+  renderProfit();
+  toast('🗑 تم حذف العملية');
+}
+
+/* ============================================================
+   SETTINGS: logo, name, passcode
+   ============================================================ */
+$('#shopLogo').addEventListener('click', () => $('#btnChangeLogo').click());
+
+$('#btnChangeLogo').addEventListener('click', () => {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = () => {
+    const f = inp.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = async () => {
+      const dataUrl = r.result;
+      settings.logoDataUrl = dataUrl;
+      applySettings();
+      await persistSettings({ logoDataUrl: dataUrl });
+      toast('✓ تم تحديث الشعار');
+    };
+    r.readAsDataURL(f);
+  };
+  inp.click();
+});
+
+$('#btnChangeName').addEventListener('click', async () => {
+  const name = prompt('اسم المحل:', settings.shopName || 'Zahwe One Mobile');
+  if (name === null) return;
+  const v = name.trim();
+  if (!v) return;
+  settings.shopName = v;
+  applySettings();
+  await persistSettings({ shopName: v });
+  toast('✓ تم تحديث الاسم');
+});
+
+/* Passcode */
+function hashPass(s){ // simple non-crypto hash for local storage
+  let h = 0; for (let i=0;i<s.length;i++){ h = ((h<<5)-h) + s.charCodeAt(i); h |= 0; }
+  return 'p' + Math.abs(h).toString(36);
+}
+
+async function setPasscode(p){
+  settings.passcode = p ? hashPass(p) : '';
+  await persistSettings({ passcode: settings.passcode });
+}
+
+$('#btnChangePass').addEventListener('click', async () => {
+  const cur = prompt('الـ Passcode الحالي:');
+  if (cur === null) return;
+  if (settings.passcode && hashPass(cur) !== settings.passcode){
+    toast('الـ Passcode الحالي غلط', 'bad'); return;
+  }
+  const a = prompt('الجديد (4-8 أرقام):');
+  if (!a || !/^\d{4,8}$/.test(a)){ toast('4-8 أرقام فقط', 'bad'); return; }
+  const b = prompt('أعد إدخال الجديد:');
+  if (a !== b){ toast('ما تطابقوا', 'bad'); return; }
+  await setPasscode(a);
+  toast('✓ تم تغيير الـ Passcode');
+});
+
+$('#btnResetPass').addEventListener('click', async () => {
+  if (!confirm('متأكد؟ رح يتشال الـ Passcode نهائياً.')) return;
+  await setPasscode('');
+  toast('✓ تم إلغاء الـ Passcode');
+});
+
+$('#btnLock').addEventListener('click', () => {
+  if (!settings.passcode){ toast('ما في Passcode محدد — حدد واحد أول', 'bad'); return; }
+  lockApp();
+});
+
+/* ---------- lock gate ---------- */
+let unlockedOnce = false;
+function lockApp(){
+  $('#lockGate').hidden = false;
+  $('#lockInput').value = '';
+  $('#lockError').textContent = '';
+  setTimeout(() => $('#lockInput').focus(), 100);
+}
+function tryUnlock(){
+  const v = $('#lockInput').value;
+  if (!settings.passcode){ $('#lockGate').hidden = true; unlockedOnce = true; return; }
+  if (hashPass(v) === settings.passcode){
+    $('#lockGate').hidden = true;
+    unlockedOnce = true;
+  } else {
+    $('#lockError').textContent = 'غلط — جرّب مرة تانية';
+    $('#lockInput').value = '';
+    $('#lockInput').focus();
+  }
+}
+$('#lockUnlock').addEventListener('click', tryUnlock);
+$('#lockInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+$('#lockForgot').addEventListener('click', () => {
+  if (!confirm('إعادة تعيين الـ Passcode؟ رح ينفتح التطبيق بلا قفل.')) return;
+  setPasscode('').then(() => { $('#lockGate').hidden = true; unlockedOnce = true; toast('تم إلغاء الـ Passcode'); });
+});
+
+/* auto-lock when app hidden (optional) */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && unlockedOnce && settings.passcode){
+    /* optionally lockApp(); — commented for now, can enable */
+  }
+});
+
+/* ============================================================
+   Init
+   ============================================================ */
+applySettings();
 go('search');
+
+/* show lock gate if passcode exists (once loaded from Firestore) */
+window.addEventListener("zom:settings", () => {
+  if (settings.passcode && !unlockedOnce) lockApp();
+}, { once:true });
+
+/* if settings load late, check again */
+setTimeout(() => {
+  if (settings.passcode && !unlockedOnce) lockApp();
+}, 1500);
 
 window.go = go;
 window.payDebt = payDebt;
+window.showInvoice = showInvoice;
+window.editDevice = editDevice;
+window.deleteDevice = deleteDevice;
+window.deleteTx = deleteTx;
 </script>
 </body>
 </html>
